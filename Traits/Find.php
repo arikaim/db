@@ -163,6 +163,20 @@ trait Find
     }
 
     /**
+     * Ignore case scope
+     * 
+     * @param mixed $query
+     * @param string $columnName
+     * @param mixed $value
+     * @param string $operator
+     * @return object
+     */
+    public function scopeIgnoreCase($query, string $columnName, $value, string $operator = '='): object
+    {
+        return $query->whereRaw('LOWER(' . $columnName .') ' . $operator . ' ?',[\strtolower($value)]);
+    }
+    
+    /**
      * Case insensitive search
      *
      * @param Builder     $query
