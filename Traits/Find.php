@@ -159,7 +159,7 @@ trait Find
      */
     public function whereIgnoreCase(string $attribute, $value, string $operator = '='): object
     {
-        return $this->whereRaw('LOWER(' . $attribute .') ' . $operator . ' ?',[\strtolower($value)]);
+        return $this->whereRaw('LOWER(' . $attribute .') ' . $operator . ' ?',[\mb_strtolower($value)]);
     }
 
     /**
@@ -173,7 +173,7 @@ trait Find
      */
     public function scopeIgnoreCase($query, string $columnName, $value, string $operator = '='): object
     {
-        return $query->whereRaw('LOWER(' . $columnName .') ' . $operator . ' ?',[\strtolower($value)]);
+        return $query->whereRaw('LOWER(' . $columnName .') ' . $operator . ' ?',[\mb_strtolower($value)]);
     }
     
     /**
@@ -186,7 +186,7 @@ trait Find
      */
     public function scopeSearchIgnoreCase($query, string $column, ?string $value)
     {
-        return $query->whereRaw('LOWER(' . $column .') LIKE ' . ' ?',['%' . \strtolower($value ?? '') . '%']);
+        return $query->whereRaw('LOWER(' . $column .') LIKE ' . ' ?',['%' . \mb_strtolower($value ?? '') . '%']);
     }
 
     /**
