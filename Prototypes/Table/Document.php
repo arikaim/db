@@ -45,6 +45,7 @@ class Document implements BlueprintPrototypeInterface
         $table->dateCreated();
         $table->dateUpdated();
         $table->dateDeleted();
+        $table->dateColumn('date');
 
         // unique      
         $table->unique(['document_number','user_id']);

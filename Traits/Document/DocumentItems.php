@@ -19,7 +19,7 @@ trait DocumentItems
     /**
      * Document relation
      *
-     * @return Relation|null
+     * @return object|null
      */
     public function document()
     {

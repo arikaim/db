@@ -25,6 +25,23 @@ trait Document
     }
 
     /**
+     * Create document items model
+     * @return object|null
+     */
+    public function createItemsModel(): ?object
+    {
+        $itemsClass = $this->getDocumentItemsClass();
+        if ($itemsClass == null) {
+            return null;
+        }
+
+        $model = new $itemsClass();
+        $model->document_id = $this->id;
+
+        return $model;
+    }
+
+    /**
      * Get document items count
      *
      * @return integer
@@ -90,7 +107,7 @@ trait Document
      *
      * @param string $externalId
      * @param string $driverName
-     * @return Model|null
+     * @return object|null
      */
     public function getExternal(string $externalId, string $driverName): ?object
     {
@@ -114,7 +131,7 @@ trait Document
     /**
      * Document items relation
      *
-     * @return Relation|null
+     * @return object|null
      */
     public function items()
     {
