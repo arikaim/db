@@ -83,6 +83,34 @@ trait Document
     }
 
     /**
+     * Return true if document suppoort payments
+     * @return bool
+     */
+    public function hasPaymentsFeature(): bool
+    {
+        return (isset($this->documentPaymentsModel) == true);
+    }
+    
+    /**
+     * Get document item
+     * @param mixed $uuid
+     * @return null|object  
+     */
+    public function getItem($uuid): ?object 
+    {
+        $items = $this->items();
+        if ($items == null) {
+            return null;
+        }
+
+        $item = $items->where(function ($query) use($uuid) {
+            return $query->where('uuid','=',$uuid);          
+        });
+
+        return $item->first();
+    }
+
+    /**
      * Delete document item
      *
      * @param  string|int $id

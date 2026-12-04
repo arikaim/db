@@ -91,6 +91,17 @@ class Db
     }
 
     /**
+     *  Find relation map by model class
+     * 
+     *  @param string $modelClass
+     *  @return mixed
+     */
+    public function findRelation(string $modelClass)
+    {
+        return array_search($modelClass,$this->relations);
+    }
+
+    /**
      * Reboot connection
      *
      * @param array|null $config
