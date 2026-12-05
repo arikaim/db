@@ -143,9 +143,16 @@ trait DocumentItems
      * @param int  $qty
      * @param float|null   $price
      * @param string|null $productName
-     * @return Model
+     * @param bool $replaceQty
+     * @return object|null
      */
-    public function saveItem(int $documentId, int $productId, $qty, ?float $price, ?string $productName = null): ?object
+    public function saveItem(
+        int $documentId, 
+        int $productId, 
+        $qty, ?float $price, 
+        ?string $productName = null,
+        bool $replaceQty = false
+    ): ?object
     {
         $item = $this->getItem($documentId,$productId);
         $data = [
@@ -160,8 +167,8 @@ trait DocumentItems
             return $this->create($data);
         }
         // add to existing 
-        $data['qty'] = $item['qty'] + $qty;
-        $data['price'] = (empty($price) == true) ? $item['price'] : $price;
+        $data['qty'] = ($replaceQty == true) ? $qty : $item->qty + $qty;
+        $data['price'] = (empty($price) == true) ? $item->price : $price;
 
         $item->update($data);
 
