@@ -228,7 +228,7 @@ trait Document
      */
     public function getTotalFees(): float
     {
-        return 0.00;
+        return (method_exists($this,'getFeesTotal') == true) ? $this->getFeesTotal() : 0.00;
     }
 
     /**
