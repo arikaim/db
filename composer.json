@@ -13,9 +13,8 @@
     "require": {
         "arikaim/utils": "^1.0.0",
         "arikaim/http": "^1.0.0",
-        "illuminate/database": "9.52.*",
-        "illuminate/events": "^9.0",
-        "doctrine/inflector": "2.0.*"      
+        "illuminate/database": "10.49.*",
+        "illuminate/events": "^10.0"
     },
     "autoload": {       
         "psr-4": {
