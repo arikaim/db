@@ -15,8 +15,7 @@
         "arikaim/http": "^1.0.0",
         "illuminate/database": "9.52.*",
         "illuminate/events": "^9.0",
-        "doctrine/inflector": "2.0.*",
-        "doctrine/dbal": "2.13.*"       
+        "doctrine/inflector": "2.0.*"      
     },
     "autoload": {       
         "psr-4": {

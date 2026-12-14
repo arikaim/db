@@ -212,23 +212,23 @@ trait Document
 
    
     /**
-     * Get total document fees
+     * Get total document 
      *
      * @return float
      */
     public function getTotal(): float
     {
-        return $this->getSubTotal() + $this->getTotalFees();
+        return $this->getSubTotal() + $this->getTotalFooterItems();
     }
 
     /**
-     * Get total document fees
+     * Get total document footer items
      *
      * @return float
      */
-    public function getTotalFees(): float
+    public function getTotalFooterItems(): float
     {
-        return (method_exists($this,'getFeesTotal') == true) ? $this->getFeesTotal() : 0.00;
+        return (method_exists($this,'getFooterItemsTotal') == true) ? $this->getFooterItemsTotal() : 0.00;
     }
 
     /**
@@ -242,13 +242,13 @@ trait Document
     }
 
     /**
-     * total_fees attribute
+     * total_footer_items attribute
      *
      * @return float
      */
-    public function getTotalFeesAttribute()
+    public function getTotalFooterItemsAttribute()
     {
-        return $this->getTotalFees();
+        return $this->getTotalFooterItems();
     }
 
     /**
