@@ -192,10 +192,10 @@ trait Find
     /**
      * Return true if atr exist
      *
-     * @param string $attr
+     * @param mixed $attr
      * @return boolean
      */
-    public function hasAttribute(string $attr): bool
+    public function hasAttribute($attr): bool
     {
         return \array_key_exists($attr,$this->attributes);
     }
