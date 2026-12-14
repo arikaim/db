@@ -13,8 +13,8 @@
     "require": {
         "arikaim/utils": "^1.0.0",
         "arikaim/http": "^1.0.0",
-        "illuminate/database": "10.49.*",
-        "illuminate/events": "^10.0"
+        "illuminate/database": "11.51.*",
+        "illuminate/events": "^11.51"
     },
     "autoload": {       
         "psr-4": {
