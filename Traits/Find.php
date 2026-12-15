@@ -188,15 +188,4 @@ trait Find
     {
         return $query->whereRaw('LOWER(' . $column .') LIKE ' . ' ?',['%' . \mb_strtolower($value ?? '') . '%']);
     }
-
-    /**
-     * Return true if atr exist
-     *
-     * @param mixed $attr
-     * @return boolean
-     */
-    public function hasAttribute($attr): bool
-    {
-        return \array_key_exists($attr,$this->attributes);
-    }
 }
