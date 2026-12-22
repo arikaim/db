@@ -68,11 +68,33 @@ abstract class Schema
     abstract public function update($table);
 
     /**
+     * Blueprint instance
+     * @var TableBlueprint
+     */
+    protected $blueprint;
+
+    /**
      * Constructor
      */
     public function __construct()
     {
         $this->setDescriptorClass(TableSchemaDescriptor::class);
+        $this->blueprint = new TableBlueprint($this->tableName,null);
+        
+        $this->init();
+    }
+
+    /**
+     *  Init 
+     */
+    protected function init() {}
+
+    /**
+     *  Add prototype namespace
+     */
+    public function addBlueprintNamespace(string $namespace): void
+    {
+        $this->blueprint->addNamespace($namespace);
     }
 
     /**
@@ -131,19 +153,18 @@ abstract class Schema
             return;
         }    
 
-        $blueprint = new TableBlueprint($this->tableName,null);
-        $call = function() use($blueprint) {
-            $blueprint->create();
+        $call = function() {
+            $this->blueprint->create();
 
-            $this->create($blueprint);  
+            $this->create($this->blueprint);  
                 
             if (empty($blueprint->engine) == true) {
-                $blueprint->engine = $this->storageEngine;               
+                $this->blueprint->engine = $this->storageEngine;               
             }        
         };
         $call(); 
 
-        $this->build($blueprint,Manager::schema($this->connection));             
+        $this->build($this->blueprint,Manager::schema($this->connection));             
     } 
 
     /**
@@ -158,14 +179,13 @@ abstract class Schema
             return;
         }
 
-        $blueprint = new TableBlueprint($this->tableName,null);
-        $call = function() use($blueprint) {                
-            $this->update($blueprint);
-            $blueprint->engine = $this->storageEngine;     
+        $call = function() {                
+            $this->update($this->blueprint);
+            $this->blueprint->engine = $this->storageEngine;     
         };
         $call(); 
         
-        $this->build($blueprint,Manager::schema($this->connection));                    
+        $this->build($this->blueprint,Manager::schema($this->connection));                    
     } 
     
     /**
@@ -424,25 +444,23 @@ abstract class Schema
      */
     public function getDescriptor(): array
     {
-        $blueprint = new TableBlueprint($this->tableName,null);
-            
-        $create = function() use($blueprint) {
-            $blueprint->create();
+        $create = function() {
+            $this->blueprint->create();
 
-            $this->create($blueprint);            
-            $blueprint->engine = $this->storageEngine;               
+            $this->create($this->blueprint);            
+            $this->blueprint->engine = $this->storageEngine;               
         };
         $create(); 
 
-        $update = function() use($blueprint) {                
-            $this->update($blueprint);
+        $update = function() {                
+            $this->update($this->blueprint);
         };
         $update(); 
 
         $descriptor = $this->descriptor();
 
         $result = [];
-        foreach ($blueprint->getColumns() as $column) {
+        foreach ($this->blueprint->getColumns() as $column) {
             $column = $column->toArray();
             $property = $descriptor->get($column['name']);
             if ($property != null) {

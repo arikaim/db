@@ -14,7 +14,7 @@ use Arikaim\Core\Db\Interfaces\BlueprintPrototypeInterface;
 /**
  * Translations table prototype class
 */
-class Translations implements BlueprintPrototypeInterface
+class TableTranslations implements BlueprintPrototypeInterface
 {
     /**
      * Build table

@@ -14,7 +14,7 @@ use Arikaim\Core\Db\Interfaces\BlueprintPrototypeInterface;
 /**
  * Price list table prototype class
 */
-class PriceList implements BlueprintPrototypeInterface
+class TablePriceList implements BlueprintPrototypeInterface
 {
     /**
      * Build table

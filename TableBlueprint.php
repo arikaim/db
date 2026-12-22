@@ -18,6 +18,22 @@ use Arikaim\Core\Db\Interfaces\BlueprintPrototypeInterface;
 */
 class TableBlueprint extends Blueprint
 {
+    const CORE_COLUMNS_NAMSPACE = '\\Arikaim\\Core\\Db\\Prototypes\\Column\\';
+    const CORE_TABLES_NAMSPACE = '\\Arikaim\\Core\\Db\\Prototypes\\Table\\';
+
+    protected $namespaces = [
+        Self::CORE_COLUMNS_NAMSPACE,
+        Self::CORE_TABLES_NAMSPACE
+    ];
+
+    /**
+     *  Add prototype namespace
+     */
+    public function addNamespace(string $namesapce): void
+    {
+        $this->namespaces[] = $namesapce;
+    }
+
     /**
      * Get commands
      *
@@ -98,19 +114,6 @@ class TableBlueprint extends Blueprint
     }
 
     /**
-     * Build table blueprint prototype
-     *
-     * @param string $name
-     * @param mixed|null $options
-     * @return void
-     */
-    public function tablePrototype(string $name, $options = null): void
-    {
-        $class = '\\Arikaim\\Core\\Db\\Prototypes\\Table\\' . ucfirst($name);
-        $this->buildPrototype($class,$options);
-    }
-
-    /**
      * Build blueprint prototype
      *
      * @param string $class
@@ -119,12 +122,15 @@ class TableBlueprint extends Blueprint
      */
     protected function buildPrototype(string $class, $options): void
     {      
-        if (\class_exists($class) == true) {               
-            $prototype = new $class();
-            if ($prototype instanceof BlueprintPrototypeInterface) {   
-                $options = (\is_array($options) == false) ? [$options] : $options;
-                $prototype->build($this,...$options);                                            
-            }           
+        foreach($this->namespaces as $item) {
+            $fullClass = $item . $class;
+            if (\class_exists($fullClass) == true) {               
+                $prototype = new $fullClass();
+                if ($prototype instanceof BlueprintPrototypeInterface) {   
+                    $options = (\is_array($options) == false) ? [$options] : $options;
+                    $prototype->build($this,...$options);                                            
+                }           
+            }
         }
     }
 
@@ -136,16 +142,13 @@ class TableBlueprint extends Blueprint
      */
     protected function resolveColumnPrototypeClass(string $name): string
     {
-        if (\class_exists($name) == true) {    
-            return $name;
-        }
         $tokens = \explode('_',$name);
-        $class_name = '';
+        $className = '';
         foreach ($tokens as $item) {
-            $class_name .= \ucfirst($item);
+            $className .= \ucfirst($item);
         }
 
-        return '\\Arikaim\\Core\\Db\\Prototypes\\Column\\' . $class_name;
+        return $className;
     }
 
     /**
@@ -157,10 +160,6 @@ class TableBlueprint extends Blueprint
      */
     public function __call($name, $arguments)
     {
-        if (\substr($name,0,5) == 'table') {          
-            $this->tablePrototype(\substr($name,5),$arguments);
-        } else {
-            $this->prototype($name,$arguments);
-        }        
+        $this->prototype($name,$arguments);  
     }
 }   

@@ -14,7 +14,7 @@ use Arikaim\Core\Db\Interfaces\BlueprintPrototypeInterface;
 /**
  * Permissions (Many to Many) table prototype class
 */
-class Permissions implements BlueprintPrototypeInterface
+class TablePermissions implements BlueprintPrototypeInterface
 {
     /**
      * Build table

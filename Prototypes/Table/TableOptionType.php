@@ -14,7 +14,7 @@ use Arikaim\Core\Db\Interfaces\BlueprintPrototypeInterface;
 /**
  * Option type table prototype class
 */
-class OptionType implements BlueprintPrototypeInterface
+class TableOptionType implements BlueprintPrototypeInterface
 {
     /**
      * Build table

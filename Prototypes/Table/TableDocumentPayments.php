@@ -12,9 +12,9 @@ namespace Arikaim\Core\Db\Prototypes\Table;
 use Arikaim\Core\Db\Interfaces\BlueprintPrototypeInterface;
 
 /**
- * Document table prototype class
+ * Document payments table prototype class
 */
-class Document implements BlueprintPrototypeInterface
+class TableDocumentPayments implements BlueprintPrototypeInterface
 {
     /**
      * Build table
@@ -24,30 +24,27 @@ class Document implements BlueprintPrototypeInterface
      * @return void
      */
     public function build($table,...$options)
-    {             
-        $callback = $options[0] ?? null;
-        $currencyTableName =  $options[1] ?? 'currency';         
+    {          
+        $documentTableName = $options[0] ?? null;    
+        $callback = $options[1] ?? null;
 
         // columns
         $table->id();
-        $table->prototype('uuid');              
-        $table->status();
-        $table->userId(true);    
-        $table->relation('currency_id',$currencyTableName);      
-        $table->integer('document_number')->nullable(true);   
-        // added totals
-        $table->total();
-        $table->total('sub_total');
+        $table->prototype('uuid');    
+        $table->relation('document_id',$documentTableName);  
+        $table->string('transaction_id')->nullable(true);    
+        
+        $table->string('checkout_token')->nullable(true);    
+        $table->string('checkout_driver')->nullable(true);    
+        $table->options();
 
+        $table->price(0.00,'amount');  
         $table->dateCreated();
         $table->dateUpdated();
-        $table->dateDeleted();
-        $table->dateColumn('date');
 
-        // unique      
-        $table->unique(['document_number','user_id']);
-        $table->unique(['external_id','api_driver']);
-
+        // index
+        $table->unique('transaction_id');
+        
         if (\is_callable($callback) == true) {         
             $call = function() use($callback,$table) {
                 $callback($table);                                 

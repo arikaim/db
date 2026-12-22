@@ -14,7 +14,7 @@ use Arikaim\Core\Db\Interfaces\BlueprintPrototypeInterface;
 /**
  * Relations table prototype class
 */
-class Relations implements BlueprintPrototypeInterface
+class TableRelations implements BlueprintPrototypeInterface
 {
     /**
      * Build table

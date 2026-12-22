@@ -12,31 +12,32 @@ namespace Arikaim\Core\Db\Prototypes\Table;
 use Arikaim\Core\Db\Interfaces\BlueprintPrototypeInterface;
 
 /**
- * PolymorphicRelations (Many to Many) table prototype class
+ * Options list table prototype class
 */
-class PolymorphicRelations implements BlueprintPrototypeInterface
+class TableOptionsList implements BlueprintPrototypeInterface
 {
     /**
      * Build table
      *
      * @param \Arikaim\Core\Db\TableBlueprint $table
-     * @param mixed $options (reference feild, reference table, callback)
+     * @param mixed $options (source table, callback)
      * @return void
      */
     public function build($table,...$options)
-    {                           
+    {                       
+        $callback = $options[1] ?? null;
+
         // columns
         $table->id();
-        $table->prototype('uuid');   
-        $table->relation($options[0],$options[1],false);     
-        $table->string('relation_type')->nullable(false);         
-        $table->integer('relation_id')->nullable(false);   
+        $table->prototype('uuid');              
+        $table->position();
+        $table->string('type_name')->nullable(false);
+        $table->string('key')->nullable(false);
+        $table->string('branch')->nullable(true);
 
-        $table->index('relation_type');
-        $table->index('relation_id');
-        $table->unique(['relation_id','relation_type',$options[0]],'un_rel_id_type_' . $table->getTable());
-        
-        $callback = $options[2] ?? null;
+        // unique      
+        $table->unique(['type_name','key','branch']);
+
         if (\is_callable($callback) == true) {         
             $call = function() use($callback,$table) {
                 $callback($table);                                 
