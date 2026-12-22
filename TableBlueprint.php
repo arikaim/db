@@ -162,4 +162,5 @@ class TableBlueprint extends Blueprint
     {
         $this->prototype($name,$arguments);  
     }
+    
 }   
