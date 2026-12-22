@@ -15,6 +15,16 @@ namespace Arikaim\Core\Db\Traits\Document;
 trait Document 
 { 
     /**
+     * Init trait
+     * @return void
+     */
+    protected function initializeDocument()
+    {
+        $this->fillable[] = 'sub_total';
+        $this->fillable[] = 'total';
+    }
+
+    /**
      * Get document model class
      *
      * @return string|null
@@ -291,7 +301,7 @@ trait Document
 
         if ($model->hasFooterItems() == true) {
             // delete footer items
-            $model-footerItems()->delete();
+            $model->footerItems()->delete();
         }
 
         // delete items

@@ -33,7 +33,7 @@ trait UserRelation
      */
     protected function initializeUserRelation()
     {
-        $this->fillable[] = $model->userColumnName ?? static::$DEFAULT_USER_COLUMN;
+        $this->fillable[] = $this->userColumnName ?? static::$DEFAULT_USER_COLUMN;
     }
 
     /**
