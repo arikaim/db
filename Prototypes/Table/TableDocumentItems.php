@@ -14,7 +14,7 @@ use Arikaim\Core\Db\Interfaces\BlueprintPrototypeInterface;
 /**
  * Document items table prototype class
 */
-class DocumentItems implements BlueprintPrototypeInterface
+class TableDocumentItems implements BlueprintPrototypeInterface
 {
     /**
      * Build table
@@ -32,8 +32,7 @@ class DocumentItems implements BlueprintPrototypeInterface
         // columns
         $table->id();
         $table->prototype('uuid');    
-        $table->relation('document_id',$documentTableName);      
-        $table->string('external_id')->nullable(true);
+        $table->relation('document_id',$documentTableName);            
         $table->status();
         $table->position();
         $table->price(0.00);  
