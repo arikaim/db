@@ -17,6 +17,15 @@ namespace Arikaim\Core\Db\Traits;
 trait Position 
 {    
     /**
+     * Init trait
+     * @return void
+     */
+    protected function initializePosition()
+    {
+        $this->fillable[] = $this->getPositionAttributeName();
+    }
+
+    /**
      * Init model events
      *
      * @return void

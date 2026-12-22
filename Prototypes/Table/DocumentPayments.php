@@ -33,6 +33,11 @@ class DocumentPayments implements BlueprintPrototypeInterface
         $table->prototype('uuid');    
         $table->relation('document_id',$documentTableName);  
         $table->string('transaction_id')->nullable(true);    
+        
+        $table->string('checkout_token')->nullable(true);    
+        $table->string('checkout_driver')->nullable(true);    
+        $table->options();
+
         $table->price(0.00,'amount');  
         $table->dateCreated();
         $table->dateUpdated();

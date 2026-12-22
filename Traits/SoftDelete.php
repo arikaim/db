@@ -37,6 +37,15 @@ trait SoftDelete
     }
 
     /**
+     * Init trait
+     * @return void
+     */
+    protected function initializeSoftDelete()
+    {
+        $this->fillable[] = $this->softDeleteColumnName ?? static::$DEFAULT_SOFT_DELETE_COLUMN;
+    }
+
+    /**
      * Get delete models count.
      *
      * @return integer

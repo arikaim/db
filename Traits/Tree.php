@@ -17,7 +17,16 @@ use Closure;
  *       protected $parentColumn = 'column name';
 */
 trait Tree 
-{       
+{   
+    /**
+     * Init trait
+     * @return void
+     */
+    protected function initializeTree()
+    {
+        $this->fillable[] = $this->getParentColumn();
+    }
+
     /**
      * Get parent id attribute name default: parent_id
      *

@@ -15,19 +15,28 @@ use Arikaim\Core\Utils\FileType;
  * File type trait
 */
 trait FileTypeTrait 
-{        
+{      
+    /**
+     * Init trait
+     * @return void
+     */
+    protected function initializeFileTypeTrait()
+    {
+        $this->fillable[] = $this->getMimeTypeColumnName();
+    }
+
     /**
      * File type scope
      *
-     * @param Builder $query
+     * @param \Illuminate\Database\Eloquent\Builder $query
      * @param string $type
-     * @return Builder
+     * @return \Illuminate\Database\Eloquent\Builder 
      */
     public function scopeFileTypeQuery($query, string $type)
     {
         $typeInfo = FileType::getFileTypeItem($type);
         if ($typeInfo === false) {
-            return false;
+            return $query;
         }
         $columnName = $this->getMimeTypeColumnName();
         $start = $typeInfo['start'] + 1;

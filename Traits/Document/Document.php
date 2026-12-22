@@ -91,6 +91,14 @@ trait Document
         return (isset($this->documentPaymentsModel) == true);
     }
     
+    /** 
+     *  Retrun true if document has footer items model
+    */
+    public function hasFooterItems(): bool
+    {
+        return (isset($this->documentFooterItemsModel) == true);
+    }
+
     /**
      * Get document item
      * @param mixed $uuid
@@ -259,5 +267,36 @@ trait Document
     public function getTotalAttribute()
     {
         return $this->getTotal();
+    }
+
+    /**
+     * Hard delete document
+     *
+     * @param mixed $id Doicument id
+     * @return boolean
+     */
+    public function deleteDocument($id = null): bool
+    {
+        $model = (empty($id) == true) ? $this : $this->findById($id);
+        if ($model == null) {
+            return false;
+        }
+
+        if ($model->hasPaymentsFeature() == true) {
+            // delete payments 
+            $model->payments()->delete();
+        }
+
+        if ($model->hasFooterItems() == true) {
+            // delete footer items
+            $model-footerItems()->delete();
+        }
+
+        // delete items
+        $model->items()->delete();       
+        // delete document 
+        $result = $model->delete();
+
+        return ($result !== false);
     }
 }

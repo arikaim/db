@@ -50,6 +50,15 @@ trait Slug
     protected static $DEFAUL_SLUG_SEPARATOR = '-';
 
     /**
+     * Init trait
+     * @return void
+     */
+    protected function initializeSlug()
+    {
+        $this->fillable[] = $this->slugSourceColumn ?? static::$DEFAUL_SLUG_SOURCE_COLUMN;
+    }
+
+    /**
      * Set model event on saving
      *
      * @return void

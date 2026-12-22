@@ -141,7 +141,7 @@ trait Translations
      * Get translations query
      *
      * @param string|null $language
-     * @return Builder
+     * @return \Illuminate\Database\Eloquent\Builder
      */
     public function getTranslationsQuery(?string $language = null)
     {

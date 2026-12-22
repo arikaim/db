@@ -135,11 +135,20 @@ trait Status
     ];
 
     /**
+     * Init trait
+     * @return void
+     */
+    protected function initializeStatus()
+    {
+        $this->fillable[] = $this->statusColumnName ?? static::$DEFAULT_STATUS_COLUMN;
+    }
+
+    /**
      * Status scope
      *
-     * @param Builder $query
+     * @param \Illuminate\Database\Eloquent\Builder $query
      * @param mixed $items
-     * @return Builder
+     * @return \Illuminate\Database\Eloquent\Builder
      */
     public function scopeStatusQuery($query, $items)
     {
@@ -162,7 +171,7 @@ trait Status
     /**
      * Return active model query builder
      *
-     * @return Builder
+     * @return \Illuminate\Database\Eloquent\Builder
      */
     public function getActive()
     {
@@ -174,8 +183,8 @@ trait Status
     /**
      * Active status scope
      *
-     * @param Builder $query
-     * @return Builder
+     * @param \Illuminate\Database\Eloquent\Builder $query
+     * @return \Illuminate\Database\Eloquent\Builder
      */
     public function scopeActiveQuery($query)
     {       
@@ -185,7 +194,7 @@ trait Status
     /**
      * Return disabled model query builder
      *
-     * @return Builder
+     * @return \Illuminate\Database\Eloquent\Builder
      */
     public function getDisabled()
     {

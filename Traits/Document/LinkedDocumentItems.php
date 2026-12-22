@@ -14,7 +14,15 @@ namespace Arikaim\Core\Db\Traits\Document;
 */
 trait LinkedDocumentItems  
 { 
-   
+    /**
+     * Init trait
+     * @return void
+     */
+    protected function initializeLinkedDocumentItems()
+    {
+        $this->fillable[] = 'linked_document_id';
+    }
+
     public function linkDocument($id)
     {
         $this->linked_document_id = $id;

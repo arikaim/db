@@ -20,6 +20,14 @@ use Arikaim\Core\Utils\DateTime;
 trait DateUpdated
 {    
     /**
+     *  Init trait
+     */
+    protected function initializeDateUpdated()
+    {
+        $this->fillable[] = $this->getDateUpdatedAttributeName();
+    }
+
+    /**
      * Set model events
      *
      * @return void

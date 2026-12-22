@@ -28,6 +28,15 @@ trait DocumentNumber
     protected static $DEFAULT_DOCUMENT_NUMBER_COLUMN = 'document_number';
 
     /**
+     * Init trait
+     * @return void
+     */
+    protected function initializeDocumentNumber()
+    {
+        $this->fillable[] = $this->documentNumberColumn ?? static::$DEFAULT_DOCUMENT_NUMBER_COLUMN;
+    }
+
+    /**
      * Boot trait
      *
      * @return void

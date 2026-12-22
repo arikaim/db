@@ -17,6 +17,15 @@ use Closure;
 trait DocumentItems 
 { 
     /**
+     * Init trait
+     * @return void
+     */
+    protected function initializeDocumentItems()
+    {
+        $this->fillable[] = 'document_id';
+    }
+
+    /**
      * Document relation
      *
      * @return object|null

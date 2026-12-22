@@ -16,6 +16,14 @@ namespace Arikaim\Core\Db\Traits;
 trait PackageRegistry
 {    
     /**
+     *  Init trait
+     */
+    protected function initializePackageRegistry()
+    {
+        $this->fillable[] = $this->getPackageNameColumn();
+    }
+
+    /**
      * Get package name column(attribute)
      *
      * @return string

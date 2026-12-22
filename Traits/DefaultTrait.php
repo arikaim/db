@@ -13,7 +13,16 @@ namespace Arikaim\Core\Db\Traits;
  * Default column trait
 */
 trait DefaultTrait 
-{        
+{     
+    /**
+     * Init trait
+     * @return void
+     */
+    protected function initializeDefaultTrait()
+    {
+        $this->fillable[] = $this->getDefaultColumnName();
+    }
+
     /**
      * Get default column name
      *

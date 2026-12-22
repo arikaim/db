@@ -28,6 +28,15 @@ trait UserRelation
     protected static $DEFAULT_USER_COLUMN = 'user_id';
 
     /**
+     * Init trait
+     * @return void
+     */
+    protected function initializeUserRelation()
+    {
+        $this->fillable[] = $model->userColumnName ?? static::$DEFAULT_USER_COLUMN;
+    }
+
+    /**
      * Init model events.
      *
      * @return void

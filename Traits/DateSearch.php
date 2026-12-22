@@ -31,10 +31,10 @@ trait DateSearch
     /**
      * Date period query
      *
-     * @param Builder     $query
+     * @param \Illuminate\Database\Eloquent\Builder     $query
      * @param string      $period
      * @param string|null $columnName
-     * @return Builder
+     * @return \Illuminate\Database\Eloquent\Builder
      */
     public function scopeDatePeriodQuery($query, string $period, ?string $columnName = null)
     {
@@ -47,10 +47,10 @@ trait DateSearch
     /**
      * Get year query scope
      *
-     * @param Builder $query 
+     * @param \Illuminate\Database\Eloquent\Builder $query 
      * @param string|null $columnName
      * @param int|null|string $year
-     * @return Builder
+     * @return \Illuminate\Database\Eloquent\Builder
      */
     public function scopeYear($query, ?string $columnName, $year = null)
     {     
@@ -67,11 +67,11 @@ trait DateSearch
     /**
      * Get month query scope
      *
-     * @param Builder $query 
+     * @param \Illuminate\Database\Eloquent\Builder $query 
      * @param string|null $columnName
      * @param int|string|null $month
      * @param int|string|null $year
-     * @return Builder
+     * @return \Illuminate\Database\Eloquent\Builder
      */
     public function scopeMonth($query, ?string $columnName, $month = null, $year = null)
     {     
@@ -89,12 +89,12 @@ trait DateSearch
     /**
      * Get day query scope
      *
-     * @param Builder $query 
+     * @param \Illuminate\Database\Eloquent\Builder $query 
      * @param string|null $columnName
      * @param int|string|null $day
      * @param int|string|null $month
      * @param int|string|null $year
-     * @return Builder
+     * @return \Illuminate\Database\Eloquent\Builder
      */
     public function scopeDay($query, ?string $columnName, $day = null, $month = null, $year = null)
     {  
@@ -113,10 +113,10 @@ trait DateSearch
     /**
      * Scope day from date
      *
-     * @param Builder $query
+     * @param \Illuminate\Database\Eloquent\Builder $query
      * @param integer|string $date
      * @param string|null $columnName
-     * @return Builder
+     * @return \Illuminate\Database\Eloquent\Builder
      */
     public function scopeDayFromDate($query, $date, ?string $columnName = null)
     {
@@ -131,10 +131,10 @@ trait DateSearch
     /**
      * Scope month from date
      *
-     * @param Builder $query
+     * @param \Illuminate\Database\Eloquent\Builder $query
      * @param integer|string $date
      * @param string|null $columnName
-     * @return Builder
+     * @return \Illuminate\Database\Eloquent\Builder
      */
     public function scopeMonthFromDate($query, $date, ?string $columnName = null)
     {
@@ -149,10 +149,10 @@ trait DateSearch
     /**
      * Scope year from date
      *
-     * @param Builder $query
+     * @param \Illuminate\Database\Eloquent\Builder $query
      * @param integer|string $date
      * @param string|null $columnName
-     * @return Builder
+     * @return \Illuminate\Database\Eloquent\Builder
      */
     public function scopeYearFromDate($query, $date, ?string $columnName = null)
     {

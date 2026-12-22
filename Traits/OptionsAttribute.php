@@ -15,7 +15,15 @@ use Arikaim\Core\Collection\Arrays;
  * Options attribute trait
 */
 trait OptionsAttribute 
-{        
+{       
+    /**
+     *  Init trait
+     */
+    protected function initializeOptionsAttribute()
+    {
+        $this->fillable[] = $this->getOptionsColumnName();
+    }
+
     /**
      * Get options column name
      *
