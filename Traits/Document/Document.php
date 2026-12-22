@@ -91,7 +91,9 @@ trait Document
         return (isset($this->documentPaymentsModel) == true);
     }
     
-    /** 
+    /**
+     * Summary of hasFooterItems
+     * @return bool
      *  Retrun true if document has footer items model
     */
     public function hasFooterItems(): bool
