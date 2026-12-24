@@ -43,6 +43,7 @@ class TableDocument implements BlueprintPrototypeInterface
         $table->dateUpdated();
         $table->dateDeleted();
         $table->dateColumn('date');
+        $table->options();
 
         // unique      
         $table->unique(['document_number','user_id']);

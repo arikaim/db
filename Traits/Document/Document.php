@@ -22,6 +22,7 @@ trait Document
     {
         $this->fillable[] = 'sub_total';
         $this->fillable[] = 'total';
+        $this->fillable[] = 'date';
     }
 
     /**

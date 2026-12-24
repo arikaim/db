@@ -46,6 +46,10 @@ class TableDocumentItems implements BlueprintPrototypeInterface
         $table->total();
         $table->dateCreated();
         $table->dateUpdated();
+        $table->options();
+
+        $table->string('relation_type')->nullable(true);         
+        $table->integer('relation_id')->nullable(true);   
 
         if (\is_callable($callback) == true) {         
             $call = function() use($callback,$table) {
